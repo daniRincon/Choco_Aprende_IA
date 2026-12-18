@@ -27,8 +27,22 @@ export const condotoFacts = {
  platinum: 'Condoto se conoce como la capital del platino por su historia minera. En el municipio se han extraído platino y oro.',
 };
 
+export const quickQuestions = [
+ {question:'¿Dónde queda Condoto?', answer:condotoFacts.location},
+ {question:'¿Por qué Condoto es conocido por el platino?', answer:condotoFacts.platinum},
+ {question:'¿A dónde llega el río Condoto?', answer:condotoFacts.river},
+ {question:'¿Qué significa Condoto?', answer:'Según la Agencia de Renovación del Territorio, el nombre Condoto viene de una lengua indígena y se interpreta como «río turbio».'},
+ {question:'¿Qué animales visitan Utría?', keywords:/utr[ií]a|ballenas?|manglares?/i, answer:'A la ensenada de Utría llegan ballenas jorobadas para tener y criar a sus crías. En sus manglares también encuentran refugio peces y crustáceos.'},
+ {question:'¿Qué sabes del río Atrato?', answer:topics[3].answer},
+ {question:'¿Qué es la chirimía?', answer:topics[1].answer},
+ {question:'¡Dame un reto de matemáticas!', answer:topics[2].answer},
+];
+
 export function localAnswer(input:string) {
  const safety=blocked(input); if(safety)return safety;
+ const normalized=input.toLocaleLowerCase('es').normalize('NFD').replace(/[^a-z0-9 ]/g,'').trim();
+ const quickAnswer=quickQuestions.find(({question,keywords})=>question.toLocaleLowerCase('es').normalize('NFD').replace(/[^a-z0-9 ]/g,'').trim()===normalized||(!/\bcondoto\b/i.test(input)&&keywords?.test(input)));
+ if(quickAnswer)return quickAnswer.answer;
  if (/^\s*(hola|buenas|hey|saludos)[!.\s]*$/i.test(input)) return '¡Hola, explorador! Soy Benkos. ¿Quieres descubrir la selva, la música, los ríos o hacer un reto matemático?';
  if (/^\s*11\s*$/.test(input))return '¡Excelente! 7 + 4 = 11 peces. ¡Vamos por otro reto!';
  const arithmetic=input.match(/^\s*(?:cu[aá]nto es\s+)?(\d{1,4})\s*([+×*−-])\s*(\d{1,4})\s*\??\s*$/i);

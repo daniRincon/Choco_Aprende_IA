@@ -1,4 +1,4 @@
-import { topics, quizzes, localAnswer, blocked, condotoFacts } from './education';
+import { topics, quizzes, localAnswer, blocked, condotoFacts, quickQuestions } from './education';
 
 export const greeting = '¡Hola, explorador! Soy Benkos. 🌿 Hoy podemos descubrir los secretos del Chocó, aprender algo nuevo o jugar. ¿Qué te gustaría explorar?';
 export const voiceIntro = '¡Hola! Ahora puedes escuchar mis respuestas.';
@@ -6,6 +6,7 @@ export const voiceTest = '¡Hola, explorador! Soy Benkos. Ven, vamos a descubrir
 export const allowedNarration = new Set([
  greeting, voiceIntro, voiceTest, ...topics.map(t=>t.answer), ...quizzes.map(q=>q.explanation),
  ...Object.values(condotoFacts), localAnswer('fiestas de Condoto'),
+ ...quickQuestions.map(({answer})=>answer),
  localAnswer('hola'),localAnswer('11'),localAnswer('pregunta desconocida'),
  blocked('mi teléfono'),blocked('droga')
 ].filter((x):x is string=>typeof x==='string'));
